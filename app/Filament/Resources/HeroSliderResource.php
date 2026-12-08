@@ -73,7 +73,7 @@ class HeroSliderResource extends Resource
                             'image/heif',
                         ])
                         ->required()
-                        ->disk('public')
+                        ->disk('cms_media')
                         ->imageEditor()
                         ->directory('hero-slider')
                         ->panelLayout('integrated')
@@ -130,7 +130,7 @@ class HeroSliderResource extends Resource
             ])
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Foto')
                     ->square()
                     ->size(80)

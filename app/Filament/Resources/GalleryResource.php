@@ -45,7 +45,7 @@ class GalleryResource extends Resource
                         ])
                         ->required()
                         ->imageEditor()
-                        ->disk('public')
+                        ->disk('cms_media')
                         ->directory('gallery')
                         ->panelLayout('compact')
                         ->removeUploadedFileButtonPosition('right')
@@ -70,7 +70,7 @@ class GalleryResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Foto')
                     ->square()
                     ->size(90)

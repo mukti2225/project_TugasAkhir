@@ -82,7 +82,7 @@ class PtnResource extends Resource
                                         'image/heic',
                                         'image/heif',
                                     ])
-                                    ->disk('public')
+                                    ->disk('cms_media')
                                     ->directory('ptn/siswa')
                                     ->panelLayout('compact')
                                     ->imageEditor()
@@ -94,7 +94,7 @@ class PtnResource extends Resource
                                 Forms\Components\FileUpload::make('logo')
                                     ->label('Logo Universitas')
                                     ->image()
-                                    ->disk('public')
+                                    ->disk('cms_media')
                                     ->directory('ptn/logo')
                                     ->panelLayout('compact')
                                     ->maxSize(2048)
@@ -111,7 +111,7 @@ class PtnResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Foto')
                     ->circular()
                     ->size(50),
@@ -130,7 +130,7 @@ class PtnResource extends Resource
                     ->searchable(),
 
                 Tables\Columns\ImageColumn::make('logo')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Logo')
                     ->square()
                     ->size(45),

@@ -48,7 +48,7 @@ class EkstrakulikulerResource extends Resource
                             ->image()
                             ->imageEditor()
                             ->required()
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->directory('ekstrakulikuler-fotos')
                             ->acceptedFileTypes([
                                 'image/*',
@@ -107,7 +107,7 @@ class EkstrakulikulerResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('')
                     ->square()
                     ->size(100)

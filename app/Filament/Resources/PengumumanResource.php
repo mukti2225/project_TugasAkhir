@@ -85,7 +85,7 @@ class PengumumanResource extends Resource
                             ->acceptedFileTypes([
                                 'application/pdf',
                             ])
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->directory('pengumuman/pdf')
                             ->helperText('Unggah berkas PDF surat edaran / lampiran resmi')
                             ->downloadable()

@@ -43,7 +43,7 @@ class AlumniResource extends Resource
                             ->label('Logo Perguruan Tinggi')
                             ->image()
                             ->required()
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->directory('alumni-logo')
                             ->acceptedFileTypes([
                                 'image/*',
@@ -70,7 +70,7 @@ class AlumniResource extends Resource
 
             ->columns([
                 Tables\Columns\ImageColumn::make('logo')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Logo')
                     ->square()
                     ->size(80)

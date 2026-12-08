@@ -24,7 +24,7 @@
 
             <!-- Akses Cepat Langsung (Quick Action Cards) -->
             <div class="kontak-quick-grid" data-aos="fade-up" data-aos-duration="600">
-                <a href="https://wa.me/62895613299897?text=Halo%20Admin%20SMA%20Arif%20Rahman%20Hakim,%20saya%20ingin%20bertanya%20mengenai..."
+                <a href="https://wa.me/6281297329952?text=Halo%20Admin%20SMA%20Arif%20Rahman%20Hakim,%20saya%20ingin%20bertanya%20mengenai..."
                    target="_blank"
                    rel="noopener noreferrer"
                    class="kontak-quick-card">
@@ -34,7 +34,7 @@
                         </div>
                         <div class="kontak-quick-body">
                             <div class="kontak-quick-label">Chat WhatsApp Resmi</div>
-                            <div class="kontak-quick-val">+62 895-6132-99897</div>
+                            <div class="kontak-quick-val">+62 812-9732-9952</div>
                         </div>
                     </div>
                     <span class="kontak-quick-action">

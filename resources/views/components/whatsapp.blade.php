@@ -2,7 +2,7 @@
     <div id="wa-container">
 
         <!-- Button -->
-        <a href="https://wa.me/62895613299897" target="_blank" id="wa-button">
+        <a href="https://wa.me/6281297329952" target="_blank" id="wa-button">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
         

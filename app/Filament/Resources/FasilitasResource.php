@@ -55,7 +55,7 @@ class FasilitasResource extends Resource
                                 'image/heif',
                             ])
                             ->required()
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->directory('fasilitas')
                             ->panelLayout('compact')
                             ->imageEditor()
@@ -75,7 +75,7 @@ class FasilitasResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Foto')
                     ->square()
                     ->size(60)

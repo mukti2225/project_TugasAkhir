@@ -57,3 +57,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Deploy ZIP tanpa symlink untuk media CMS
+
+1. Arahkan document root domain ke folder `public` Laravel. Ekstrak proyek beserta dependensi PHP dan hasil build Vite. Jangan sertakan `public/hot` atau cache konfigurasi `bootstrap/cache/config.php` dari komputer lokal.
+2. Di `.env` hosting, isi `APP_URL` dengan URL situs dan set `CMS_MEDIA_DIRECT_PUBLIC=true`.
+3. Buat folder biasa `public/storage` melalui File Manager dan pastikan proses PHP dapat menulis ke sana. Jangan mengganti folder media ini dengan symlink.
+4. Untuk media CMS lama, salin direktori `alumni-logo`, `artikel`, `ekstrakulikuler-fotos`, `fasilitas`, `gallery`, `guru`, `hero-slider`, `kepala-sekolah`, `pengumuman`, dan `ptn` yang tersedia dari `storage/app/public` ke `public/storage`. Pertahankan struktur subfolder. Jangan salin direktori `berkas` atau dokumen pendaftar ke folder web.
+5. Uji satu unggahan dari panel admin, lalu cek pratinjau dan halaman publik. Saat mengunggah versi aplikasi berikutnya, pertahankan isi folder fisik `public/storage`.
+
+Pengaturan ini hanya untuk media CMS, termasuk lampiran pengumuman. Lokasi penyimpanan dokumen SPMB tidak berubah. Untuk pengembangan lokal yang sudah memakai symlink, biarkan `CMS_MEDIA_DIRECT_PUBLIC=false`.

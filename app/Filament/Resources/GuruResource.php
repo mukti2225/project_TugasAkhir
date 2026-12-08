@@ -82,7 +82,7 @@ class GuruResource extends Resource
                             ->label('Foto Guru')
                             ->image()
                             ->required()
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->directory('guru')
                             ->panelLayout('compact')
                             ->removeUploadedFileButtonPosition('right')
@@ -100,7 +100,7 @@ class GuruResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('Foto')
                     ->circular()
                     ->size(60),

@@ -49,6 +49,19 @@ return [
             'report' => false,
         ],
 
+        'cms_media' => [
+            'driver' => 'local',
+            'root' => env('CMS_MEDIA_DIRECT_PUBLIC', false)
+                ? public_path('storage')
+                : storage_path('app/public'),
+            'url' => env('APP_ENV', 'production') === 'local'
+                ? '/storage'
+                : rtrim((string) env('APP_URL'), '/').'/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

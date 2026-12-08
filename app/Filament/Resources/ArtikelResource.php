@@ -73,7 +73,7 @@ class ArtikelResource extends Resource
                             ->label('Thumbnail Artikel')
                             ->image()
                             ->required()
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->directory('artikel')
                             ->panelLayout('compact')
                             ->removeUploadedFileButtonPosition('right')
@@ -122,7 +122,7 @@ class ArtikelResource extends Resource
 
                         Tables\Columns\ImageColumn::make('thumbnail')
                             ->label('Foto')
-                            ->disk('public')
+                            ->disk('cms_media')
                             ->square()
                             ->size(60),
 

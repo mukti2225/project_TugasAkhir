@@ -67,7 +67,7 @@ class StatistikResource extends Resource
                         ->label('Foto Kepala Sekolah')
                         ->image()
                         ->required()
-                        ->disk('public')
+                        ->disk('cms_media')
                         ->directory('kepala-sekolah')
                         ->panelLayout('integrated')
                         ->downloadable()
@@ -150,7 +150,7 @@ class StatistikResource extends Resource
             ->columns([
 
                 Tables\Columns\ImageColumn::make('photo')
-                    ->disk('public')
+                    ->disk('cms_media')
                     ->label('')
                     ->circular()
                     ->size(60),
