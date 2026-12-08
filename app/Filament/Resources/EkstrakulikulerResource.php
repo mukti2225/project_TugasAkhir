@@ -17,13 +17,15 @@ class EkstrakulikulerResource extends Resource
 {
     protected static ?string $model = Ekstrakulikuler::class;
 
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $navigationIcon = 'heroicon-o-trophy';
 
     protected static ?string $navigationGroup = 'Kesiswaan';
 
-    protected static ?string $navigationLabel = 'Ekstrakulikuler';
+    protected static ?string $navigationLabel = 'Ekstrakurikuler';
 
-    protected static ?string $pluralModelLabel = 'Daftar Ekstrakulikuler';
+    protected static ?string $pluralModelLabel = 'Daftar Ekstrakurikuler';
 
     public static function form(Form $form): Form
     {
@@ -80,6 +82,15 @@ class EkstrakulikulerResource extends Resource
                                 ->maxLength(255),
                         ]),
 
+                    Forms\Components\TextInput::make('whatsapp_number')
+                        ->label('Nomor WhatsApp Tanya Info / Gabung')
+                        ->tel()
+                        ->placeholder('6281234567890')
+                        ->helperText('Gunakan kode negara tanpa tanda + atau spasi. Jika kosong, tombol tetap menuju halaman Kontak.')
+                        ->regex('/^[1-9][0-9]{7,14}$/')
+                        ->maxLength(15)
+                        ->columnSpanFull(),
+
                     Forms\Components\Textarea::make('deskripsi')
                         ->label('Deskripsi')
                         ->placeholder('Tuliskan deskripsi singkat kegiatan ekstrakurikuler...')
@@ -96,16 +107,17 @@ class EkstrakulikulerResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
+                    ->disk('public')
                     ->label('')
                     ->square()
                     ->size(100)
-                    ->defaultImageUrl(url('/images/no-image.png')),
+                    ->defaultImageUrl(asset('img/logo/ARH.png')),
 
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Ekstrakurikuler')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->lineClamp(2)
                     ->description(fn ($record) =>
                         'Ditambahkan ' .

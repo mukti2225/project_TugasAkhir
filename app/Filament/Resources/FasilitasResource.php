@@ -19,11 +19,11 @@ class FasilitasResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
 
-    protected static ?string $navigationGroup = 'Profile';
+    protected static ?string $navigationGroup = 'Profil Sekolah';
 
     protected static ?string $navigationLabel = 'Fasilitas Sekolah';
     
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $pluralModelLabel = 'Daftar Fasilitas';
 
@@ -75,14 +75,15 @@ class FasilitasResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
+                    ->disk('public')
                     ->label('Foto')
                     ->square()
                     ->size(60)
-                    ->defaultImageUrl(url('/images/no-image.png')),
+                    ->defaultImageUrl(asset('img/logo/ARH.png')),
 
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Fasilitas')
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->lineClamp(2)
                     ->description(fn ($record) =>
                         'Ditambahkan ' . $record->created_at->diffForHumans()

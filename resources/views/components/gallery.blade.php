@@ -1,41 +1,53 @@
 @if ($gallery->count() > 0)
-    <section class="section-gallery py-4">
+    <section class="section-gallery">
         <div class="container">
             {{-- Header --}}
-            <div class="row mb-2">
+            <div class="row mb-4">
                 <div class="col-12 text-center">
-                    <span class="section-label">Gallery Sekolah</span>
+                    <span class="section-label">Galeri Sekolah</span>
                     <div class="section-divider mx-auto mt-2 mb-3"></div>
                     <h2 class="section-title">Dokumentasi Kegiatan Sekolah</h2>
                     <p class="section-desc mx-auto">
-                        Jelajahi berbagai aktivitas, momen, dan prestasi yang terjadi di lingkungan sekolah kami.
+                        Lihat dokumentasi kegiatan dan prestasi sekolah.
                     </p>
                 </div>
             </div>
+        </div>
 
-            <div class="col-12 mb-6 mb-lg-3 justify-content-center d-flex">
-                <div class="scroll" id="galleryContainer">
-                    @foreach ($gallery as $item)
-                        <div class="item" data-aos="zoom-in">
-                            <div class="card-gallery rounded-3 shadow-sm position-relative overflow-hidden"
-                                data-img="{{ asset('storage/' . $item->image) }}" data-title="{{ $item->title }}"
-                                role="button" tabindex="0">
-                                <!-- Overlay Hover -->
-                                <div
-                                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end align-items-center text-center p-4">
-                                    <span class="text-overlay">{{ $item->title }}</span>
-                                </div>
-                                <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}"
-                                    class="img w-100 h-100 object-fit-cover position-absolute top-0 start-0"
-                                    loading="lazy">
+        {{-- Full Width Gallery Slider --}}
+        <div class="gallery-fullwidth-wrapper position-relative">
+            <button class="gallery-nav-btn gallery-nav-prev" id="galleryPrevBtn" aria-label="Foto sebelumnya" type="button">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="scroll" id="galleryContainer">
+                @foreach ($gallery as $item)
+                    <div class="item">
+                        <div class="card-gallery position-relative overflow-hidden"
+                            data-img="{{ asset('storage/' . $item->image) }}" data-title="{{ $item->title }}"
+                            role="button" tabindex="0">
+                            <!-- Overlay Hover -->
+                            <div
+                                class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end align-items-center text-center p-3">
+                                <span class="text-overlay">{{ $item->title }}</span>
                             </div>
+                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}"
+                                class="img w-100 h-100 object-fit-cover position-absolute top-0 start-0"
+                                loading="lazy">
                         </div>
-                    @endforeach
-                </div>
+                    </div>
+                @endforeach
             </div>
+
+            <button class="gallery-nav-btn gallery-nav-next" id="galleryNextBtn" aria-label="Foto berikutnya" type="button">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="container">
             <div class="text-center mt-4">
                 <a href="{{ route('profil.galeri-sekolah') }}" class="btn-lihat-semua">
-                    Lihat Semua Galeri &rarr;
+                    Buka Galeri Sekolah &rarr;
                 </a>
             </div>
         </div>
@@ -147,8 +159,24 @@
                         passive: true
                     });
 
-                    // Mulai dari tengah
-                    galleryContainer.scrollLeft = getOriginalWidth() / 2;
+                    // Mulai dari awal dengan tampilan rapi
+                    galleryContainer.scrollLeft = 0;
+                }
+
+                // ─────────────────────────────────────────
+                // TOMBOL NAVIGASI PREV & NEXT
+                // ─────────────────────────────────────────
+                const prevBtn = document.getElementById('galleryPrevBtn');
+                const nextBtn = document.getElementById('galleryNextBtn');
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        galleryContainer.scrollBy({ left: -320, behavior: 'smooth' });
+                    });
+                }
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        galleryContainer.scrollBy({ left: 320, behavior: 'smooth' });
+                    });
                 }
 
                 // ─────────────────────────────────────────

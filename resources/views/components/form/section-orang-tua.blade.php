@@ -8,7 +8,7 @@
                       <i class="bi bi-person-circle fs-3 text-primary"></i>
                     </div>
                     <div>
-                      <h5 class="fw-bold text-primary mb-0">KETERANGAN AYAH KANDUNG</h5>
+                      <h5 class="fw-semibold text-primary mb-0">KETERANGAN AYAH KANDUNG</h5>
                       <p class="text-muted small mb-0">Informasi data orang tua (Ayah)</p>
                     </div>
                   </div>
@@ -99,7 +99,7 @@
                       <i class="bi bi-person-circle fs-3 text-primary"></i>
                     </div>
                     <div>
-                      <h5 class="fw-bold text-primary mb-0">KETERANGAN IBU KANDUNG</h5>
+                      <h5 class="fw-semibold text-primary mb-0">KETERANGAN IBU KANDUNG</h5>
                       <p class="text-muted small mb-0">Informasi data orang tua (Ibu)</p>
                     </div>
                   </div>
@@ -190,7 +190,7 @@
                       <i class="bi bi-people fs-3 text-primary"></i>
                     </div>
                     <div>
-                      <h5 class="fw-bold text-primary mb-0">KETERANGAN WALI</h5>
+                      <h5 class="fw-semibold text-primary mb-0">KETERANGAN WALI</h5>
                       <p class="text-muted small mb-0">Informasi wali (jika ada)</p>
                     </div>
                   </div>

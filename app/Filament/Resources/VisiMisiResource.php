@@ -19,10 +19,10 @@ class VisiMisiResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rocket-launch';
 
-    protected static ?string $navigationGroup = 'Profile';
+    protected static ?string $navigationGroup = 'Profil Sekolah';
 
-    protected static ?string $navigationLabel = 'Visi Misi Sekolah';
-    protected static ?int $navigationSort = 1;
+    protected static ?string $navigationLabel = 'Visi dan Misi';
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $pluralModelLabel = 'Visi Misi';
 

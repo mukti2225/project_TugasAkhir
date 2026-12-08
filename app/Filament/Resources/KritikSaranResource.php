@@ -22,8 +22,14 @@ class KritikSaranResource extends Resource
 {
     protected static ?string $model = KritikSaran::class;
 
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $navigationGroup = 'Layanan';
+
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-right';
-    protected static ?string $navigationLabel = 'Kritik & Saran';
+    protected static ?string $navigationLabel = 'Kritik dan Saran';
+    protected static ?string $modelLabel = 'Kritik dan Saran';
+    protected static ?string $pluralModelLabel = 'Kritik dan Saran';
 
     public static function form(Form $form): Form
     {
@@ -72,7 +78,7 @@ class KritikSaranResource extends Resource
             ->columns([
                 TextColumn::make('nama')
                     ->searchable()
-                    ->weight('bold'),
+                    ->weight('semibold'),
 
                 TextColumn::make('email')
                     ->searchable(),

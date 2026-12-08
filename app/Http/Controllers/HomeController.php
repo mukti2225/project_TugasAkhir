@@ -22,7 +22,14 @@ class HomeController extends Controller
             'gallery' => Gallery::latest()
                 ->take(6)
                 ->get(),
-            'ptn' => Ptn::all(),
+            'ptn' => Ptn::where(function($q) {
+                $currentYear = (int) date('Y');
+                $q->where('tahun_lulus', $currentYear)
+                  ->orWhere(function($sq) use ($currentYear) {
+                      $sq->whereNull('tahun_lulus')
+                         ->whereYear('created_at', $currentYear);
+                  });
+            })->latest()->get(),
             'sliders' => HeroSlider::where('is_active', true)
                 ->orderBy('order')
                 ->get(),

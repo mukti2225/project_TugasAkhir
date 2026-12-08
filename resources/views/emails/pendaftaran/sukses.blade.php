@@ -266,7 +266,7 @@
         <div class="header">
             <div class="school-name">SMA ARH</div>
             <div class="header-title">Pendaftaran Berhasil Diterima</div>
-            <div class="header-sub">SPMB Online — Tahun Ajaran 2026/2027</div>
+            <div class="header-sub">SPMB Online — Tahun Ajaran {{ \App\Support\SchoolCalendar::academicYear($pendaftaran->created_at) }}</div>
         </div>
 
         {{-- Body --}}
@@ -302,7 +302,7 @@
                 </tr>
                 <tr>
                     <td>Tanggal Daftar</td>
-                    <td>{{ $pendaftaran->created_at->format('d M Y, H:i') }} WIB</td>
+                    <td>{{ $pendaftaran->created_at->copy()->setTimezone(\App\Support\SchoolCalendar::TIMEZONE)->locale('id')->translatedFormat('d M Y, H:i') }} WIB</td>
                 </tr>
             </table>
 

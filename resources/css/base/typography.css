@@ -20,7 +20,7 @@ h1 {
 }
 h2 {
     font-size: var(--fs-2xl);
-    font-weight: 700;
+    font-weight: 600;
 }
 h3 {
     font-size: var(--fs-xl);

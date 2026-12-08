@@ -4,7 +4,9 @@
         {{-- Brand --}}
         <div class="brand-col">
             <div class="brand-logo">
-                <div class="logo-circle">ARH</div>
+                <div class="logo-circle">
+                    <img src="{{ asset('img/logo/ARH.png') }}" width="34" height="34" alt="">
+                </div>
                 <div>
                     <div class="brand-name">SMAS Arif Rahman Hakim</div>
                     <div class="brand-tagline">Berkarakter, Berakhlak, Berilmu</div>

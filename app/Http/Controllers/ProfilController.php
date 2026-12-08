@@ -14,7 +14,7 @@ class ProfilController extends Controller
     public function index()
     {
     	return view('profile.sambutan', [
-            'statistik' => Statistik::select('photo', 'name', 'position', 'sambutan')->first(),
+            'statistik' => Statistik::select('title', 'photo', 'name', 'position', 'sambutan')->first(),
         ]);
     }
 

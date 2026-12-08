@@ -29,7 +29,7 @@
 
 .spmb .sidebar-nav-header span {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: #fff;
     letter-spacing: 1.1px;
     text-transform: uppercase;
@@ -136,7 +136,7 @@
 
 .spmb .sidebar-info-header span {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: #92400e;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -242,7 +242,7 @@
     align-items: center;
     justify-content: center;
     margin: 0 auto 6px;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--fs-xs);
     color: #6b7280;
     transition: all 0.25s ease;

@@ -17,20 +17,24 @@
                                 style="background-image:url('{{ asset('storage/' . $slider->image) }}')">
                                 <div class="container">
                                     <div class="text-hero" data-aos="fade-up" data-aos-duration="2000">
-                                        <p class="text-warning mb-1">{{ $slider->kategori }}</p>
+                                        @if ($slider->kategori)
+                                            <div class="hero-kategori mb-2">
+                                                {{ $slider->kategori }}
+                                            </div>
+                                        @endif
 
-                                        <h2 class="fw-bold mb-1">
+                                        <h2 class="hero-title mb-3">
                                             {{ $slider->title }}
                                         </h2>
 
                                         @if ($slider->subtitle)
-                                            <p class="mb-3">
+                                            <p class="hero-subtitle mb-4">
                                                 {{ $slider->subtitle }}
                                             </p>
                                         @endif
 
                                         @if ($slider->button_text)
-                                            <a href="{{ $slider->button_link }}" class="btn btn-primary">
+                                            <a href="{{ $slider->button_link }}" class="btn-hero-cta">
                                                 {{ $slider->button_text }}
                                             </a>
                                         @endif
@@ -44,4 +48,20 @@
             </div>
         </div>
     </div>
+@else
+    <section class="hero-area" aria-label="Selamat datang">
+        <div class="hero-wrapper">
+            <div class="bg-img bg-overlay-2by5 d-flex align-items-center"
+                style="background-image:url('{{ asset('img/fasilitas/lapangan.jpg') }}')">
+                <div class="container">
+                    <div class="text-hero">
+                        <span class="hero-kategori mb-2">Selamat Datang</span>
+                        <h1 class="hero-title mb-3">SMA Arif Rahman Hakim</h1>
+                        <p class="hero-subtitle mb-4">Kenali profil sekolah, kegiatan siswa, dan informasi pendaftaran.</p>
+                        <a href="{{ route('pendaftaran') }}" class="btn-hero-cta">Informasi Pendaftaran</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 @endif

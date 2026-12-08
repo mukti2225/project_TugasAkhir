@@ -9,6 +9,7 @@ class Ptn extends Model
     protected $fillable = [
         'nama',
         'universitas',
+        'tahun_lulus',
         'foto',
         'logo',
     ];

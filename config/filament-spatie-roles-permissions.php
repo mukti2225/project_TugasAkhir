@@ -11,7 +11,7 @@ return [
 
     'preload_permissions' => true,
 
-    'navigation_section_group' => 'filament-spatie-roles-permissions::filament-spatie.section.roles_and_permissions', // Default uses language constant
+    'navigation_section_group' => 'Akses Admin',
 
     'team_model' => \App\Models\Team::class,
 
@@ -133,8 +133,8 @@ return [
      */
 
     'sort' => [
-        'role_navigation' => false,
-        'permission_navigation' => false
+        'role_navigation' => 2,
+        'permission_navigation' => 3
     ],
 
     'generator' => [

@@ -18,6 +18,8 @@ class BerkasResource extends Resource
 {
     protected static ?string $model = Berkas::class;
 
+    protected static ?string $navigationGroup = 'SPMB';
+
     protected static ?string $navigationLabel = 'Berkas Pendaftaran';
 
     protected static ?int $navigationSort = 2;

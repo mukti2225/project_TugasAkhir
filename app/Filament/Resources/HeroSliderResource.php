@@ -24,7 +24,7 @@ class HeroSliderResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Daftar Banner';
 
-    protected static ?string $navigationGroup = 'Home';
+    protected static ?string $navigationGroup = 'Beranda';
 
     public static function form(Form $form): Form
     {
@@ -130,15 +130,16 @@ class HeroSliderResource extends Resource
             ])
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
+                    ->disk('public')
                     ->label('Foto')
                     ->square()
                     ->size(80)
-                    ->defaultImageUrl(url('/images/no-image.png')),
+                    ->defaultImageUrl(asset('img/logo/ARH.png')),
                 Tables\Columns\TextColumn::make('title')
                     ->label('Judul')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->limit(30)
                     ->description(fn ($record) => str($record->subtitle)
                     ->limit(40)),

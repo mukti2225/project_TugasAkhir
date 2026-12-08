@@ -14,9 +14,13 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $navigationGroup = 'Akses Admin';
+
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
 
-    protected static ?string $navigationLabel = 'User';
+    protected static ?string $navigationLabel = 'Pengguna';
     
     protected static ?string $pluralModelLabel = 'Users';
 

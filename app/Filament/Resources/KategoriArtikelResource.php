@@ -16,7 +16,7 @@ class KategoriArtikelResource extends Resource
     protected static ?string $model = KategoriArtikel::class;
     protected static ?string $navigationIcon = 'heroicon-o-list-bullet';
     protected static ?string $navigationLabel = 'Kategori Artikel';
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 3;
     protected static ?string $pluralModelLabel = 'Daftar Kategori Artikel';
     protected static ?string $navigationGroup = 'Berita';
     public static function form(Form $form): Form
@@ -61,7 +61,7 @@ class KategoriArtikelResource extends Resource
                     ->badge()
                     ->color('info')
                     ->icon('heroicon-m-tag')
-                    ->weight('bold'),
+                    ->weight('semibold'),
 
                 Tables\Columns\TextColumn::make('slug')
                     ->label('Slug')

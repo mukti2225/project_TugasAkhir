@@ -6,7 +6,7 @@
                     <i class="bi bi-mortarboard fs-3 text-primary"></i>
                   </div>
                   <div>
-                    <h5 class="fw-bold text-primary mb-0">KETERANGAN PENDIDIKAN SEBELUMNYA</h5>
+                    <h5 class="fw-semibold text-primary mb-0">KETERANGAN PENDIDIKAN SEBELUMNYA</h5>
                     <p class="text-muted small mb-0">Informasi sekolah asal dan akademik</p>
                   </div>
                 </div>

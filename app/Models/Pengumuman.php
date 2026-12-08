@@ -15,6 +15,7 @@ class Pengumuman extends Model
         'slug',
         'user_id',
         'deskripsi',
+        'thumbnail',
         'file_pdf',
     ];
 

@@ -26,7 +26,7 @@
                                     <i class="bi bi-shield-lock fs-2 text-white"></i>
                                 </div>
                             </div>
-                            <h3 class="fw-bold mb-2">VERIFIKASI IDENTITAS</h3>
+                            <h3 class="fw-semibold mb-2">VERIFIKASI IDENTITAS</h3>
                             <p class="mb-0 opacity-75">Konfirmasi identitas Anda untuk melanjutkan upload ulang berkas</p>
                         </div>
 

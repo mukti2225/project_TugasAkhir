@@ -5,11 +5,11 @@
             {{-- Header --}}
             <div class="row mb-2">
                 <div class="col-12 text-center">
-                    <span class="section-label">Artikel Berita</span>
+                    <span class="section-label">Warta Sekolah</span>
                     <div class="section-divider mx-auto mt-2 mb-3"></div>
-                    <h2 class="section-title">Portal Informasi Sekolah Arif Rahman Hakim</h2>
+                    <h2 class="section-title">Berita dan Artikel Sekolah</h2>
                     <p class="section-desc mx-auto">
-                        Baca artikel, berita, dan informasi terbaru seputar kegiatan dan prestasi sekolah
+                        Ikuti kabar terbaru tentang kegiatan dan prestasi sekolah.
                     </p>
                 </div>
             </div>
@@ -49,7 +49,8 @@
             {{-- CTA --}}
             <div class="text-center mt-4 mt-md-4">
                 <a href="{{ route('berita.artikel') }}" class="btn-lihat-semua">
-                    Lihat Semua Artikel &rarr;
+                    <span>Buka Daftar Artikel</span>
+                    <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
 

@@ -22,7 +22,7 @@ class ArtikelResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-newspaper';
      protected static ?string $navigationLabel = 'Artikel';
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
     protected static ?string $pluralModelLabel = 'Daftar Artikel';
 
     protected static ?string $navigationGroup = 'Berita';
@@ -130,7 +130,7 @@ class ArtikelResource extends Resource
                             ->label('Artikel')
                             ->searchable()
                             ->sortable()
-                            ->weight('bold')
+                            ->weight('semibold')
                             ->lineClamp(2)
                             ->description(fn ($record) =>Str::limit(strip_tags($record->deskripsi),40)
                             ),

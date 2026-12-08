@@ -6,7 +6,7 @@
                             <i class="bi bi-person-badge fs-3 text-primary"></i>
                         </div>
                         <div>
-                            <h5 class="fw-bold text-primary mb-0">KETERANGAN DATA DIRI SISWA</h5>
+                            <h5 class="fw-semibold text-primary mb-0">KETERANGAN DATA DIRI SISWA</h5>
                             <p class="text-muted small mb-0">Informasi identitas lengkap calon siswa</p>
                         </div>
                     </div>

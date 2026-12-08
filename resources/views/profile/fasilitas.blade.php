@@ -1,5 +1,5 @@
 @extends('layouts.app', [
-    'title' => 'Fasilitas - ',
+    'title' => 'Fasilitas Sekolah - ',
 ])
 
 @section('content')
@@ -9,58 +9,52 @@
             'title' => 'Fasilitas Sekolah',
         ])
 
-        <div class="container fasilitas">
-            @if ($fasilitas->count())
-                <div class="fasilitas-grid">
-                    @foreach ($fasilitas as $fasilitas)
-                        <div class="card-fasilitas" data-nama="{{ $fasilitas->nama }}"
-                            data-foto="{{ asset('storage/' . $fasilitas->foto) }}">
-                            <img src="{{ asset('storage/' . $fasilitas->foto) }}">
-                            <div class="overlay">
-                                <h5>{{ $fasilitas->nama }}</h5>
-                            </div>
-                        </div>
-                    @endforeach
+        <section class="fasilitas-section">
+            <div class="container">
+                <!-- Section Intro -->
+                <div class="fasilitas-header text-center" data-aos="fade-up" data-aos-duration="500">
+                    <span class="fasilitas-tag">Sarana & Prasarana</span>
+                    <h2 class="fasilitas-title">Fasilitas Pendukung Pembelajaran</h2>
+                    <p class="fasilitas-subtitle">
+                        SMA Arif Rahman Hakim menyediakan berbagai sarana dan prasarana modern untuk mendukung kenyamanan, kreativitas, dan efektivitas kegiatan belajar mengajar siswa.
+                    </p>
                 </div>
-            @else
-                <div class="text-center py-3">
-                    <h4 class="fw-bold">Data Fasilitas belum tersedia</h4>
-                </div>
-            @endif
-        </div>
 
-        <!-- Modal -->
-        <div class="modal-fasilitas" id="modalFasilitas">
-            <div class="modal-fasilitas_backdrop" id="modalBackdrop"></div>
-            <div class="modal-fasilitas_box">
-                <button class="modal-fasilitas_close" id="modalClose">&times;</button>
-                <img src="" alt="" id="modalImg" class="modal-fasilitas_img">
-                <div class="modal-fasilitas_body">
-                    <h3 id="modalNama"></h3>
-                </div>
+                @if ($fasilitas->count())
+                    <div class="fasilitas-grid" data-aos="fade-up" data-aos-duration="600">
+                        @foreach ($fasilitas as $item)
+                            <div class="card-fasilitas card-gallery"
+                                 data-title="{{ $item->nama }}"
+                                 data-img="{{ asset('storage/' . $item->foto) }}"
+                                 role="button"
+                                 tabindex="0"
+                                 aria-label="Lihat foto {{ $item->nama }}">
+                                <div class="card-fasilitas-media">
+                                    <img src="{{ asset('storage/' . $item->foto) }}"
+                                         alt="{{ $item->nama }}"
+                                         loading="lazy">
+                                    <div class="card-fasilitas-gradient"></div>
+                                </div>
+                                <div class="card-fasilitas-content">
+                                    <div class="card-fasilitas-info">
+                                        <h4 class="card-fasilitas-name">{{ $item->nama }}</h4>
+                                        <span class="card-fasilitas-badge">Sarana Sekolah</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="fasilitas-empty text-center py-5">
+                        <i class="bi bi-building display-4 text-muted mb-3 d-block"></i>
+                        <h4 class="fw-semibold">Data Fasilitas belum tersedia</h4>
+                        <p class="text-muted">Informasi fasilitas sekolah sedang dalam tahap pembaruan.</p>
+                        <a href="{{ route('home') }}" class="btn btn-outline-secondary mt-2">Kembali ke Beranda</a>
+                    </div>
+                @endif
             </div>
-        </div>
+        </section>
+
+        @include('components.gallery-lightbox')
     </div>
 @endsection
-
-@push('js')
-    <script>
-        const modal = document.getElementById('modalFasilitas');
-        const modalImg = document.getElementById('modalImg');
-        const modalNama = document.getElementById('modalNama');
-        const modalClose = document.getElementById('modalClose');
-        const backdrop = document.getElementById('modalBackdrop');
-
-        document.querySelectorAll('.card-fasilitas').forEach(card => {
-            card.addEventListener('click', () => {
-                modalImg.src = card.dataset.foto;
-                modalImg.alt = card.dataset.nama;
-                modalNama.textContent = card.dataset.nama;
-                modal.classList.add('active');
-            });
-        });
-
-        modalClose.addEventListener('click', () => modal.classList.remove('active'));
-        backdrop.addEventListener('click', () => modal.classList.remove('active'));
-    </script>
-@endpush

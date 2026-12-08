@@ -18,12 +18,12 @@ class StatistikResource extends Resource
     protected static ?string $model = Statistik::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-library';
-    protected static ?int $navigationSort = 2;
-    protected static ?string $navigationLabel = 'Kepala Sekolah';
+    protected static ?int $navigationSort = 1;
+    protected static ?string $navigationLabel = 'Sambutan dan Statistik';
 
     protected static ?string $pluralModelLabel = 'Sambutan & Statistik Sekolah';
 
-    protected static ?string $navigationGroup = 'Home';
+    protected static ?string $navigationGroup = 'Profil Sekolah';
     
 
     public static function form(Form $form): Form
@@ -150,13 +150,14 @@ class StatistikResource extends Resource
             ->columns([
 
                 Tables\Columns\ImageColumn::make('photo')
+                    ->disk('public')
                     ->label('')
                     ->circular()
                     ->size(60),
 
                 Tables\Columns\TextColumn::make('name')
                     ->label('Kepala Sekolah')
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->searchable()
                     ->description(fn ($record) => $record->position),
 

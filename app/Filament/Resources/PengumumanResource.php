@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 
 class PengumumanResource extends Resource
 {
@@ -17,7 +18,9 @@ class PengumumanResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-megaphone';
     
     protected static ?string $navigationLabel = 'Pengumuman';
-    protected static ?int $navigationSort = 3;
+    protected static ?string $modelLabel = 'Pengumuman';
+    protected static ?string $pluralModelLabel = 'Pengumuman';
+    protected static ?int $navigationSort = 2;
     protected static ?string $navigationGroup = 'Berita';
 
     public static function form(Form $form): Form
@@ -25,66 +28,73 @@ class PengumumanResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Informasi Pengumuman')
-                    ->description('Kelola pengumuman sekolah dan file PDF')
+                    ->description('Kelola judul dan identitas pengumuman sekolah')
                     ->icon('heroicon-o-megaphone')
                     ->schema([
-
-                        Forms\Components\Grid::make([
-                            'default' => 1,
-                            'lg' => 2,
-                        ])
-                            ->schema([
-                                Forms\Components\TextInput::make('judul')
-                                    ->label('Judul Pengumuman')
-                                    ->required()
-                                    ->live(onBlur: true)
-                                    ->afterStateUpdated(
-                                        fn ($state, callable $set) =>
-                                        $set('slug', \Str::slug($state))
-                                    )
-                                    ->placeholder('Contoh: Jadwal Ujian Semester')
-                                    ->prefixIcon('heroicon-m-megaphone')
-                                    ->maxLength(255)
-                                    ->columnSpanFull(),
-
-                                Forms\Components\TextInput::make('slug')
-                                    ->label('Slug URL')
-                                    ->required()
-                                    ->readOnly()
-                                    ->unique(
-                                        Pengumuman::class,
-                                        'slug',
-                                        ignoreRecord: true
-                                    )
-                                    ->prefixIcon('heroicon-m-link')
-                                    ->helperText('Slug dibuat otomatis'),
-                            ]),
-
-                        Forms\Components\Textarea::make('deskripsi')
-                            ->label('Deskripsi Pengumuman')
-                            ->rows(5)
-                            ->placeholder('Tuliskan isi pengumuman...')
-                            ->autosize()
+                        Forms\Components\TextInput::make('judul')
+                            ->label('Judul Pengumuman')
+                            ->required()
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(
+                                fn ($state, callable $set) =>
+                                $set('slug', Str::slug($state))
+                            )
+                            ->placeholder('Contoh: Jadwal Asesmen Akhir Semester Genap')
+                            ->prefixIcon('heroicon-m-megaphone')
                             ->maxLength(255)
                             ->columnSpanFull(),
 
+                        Forms\Components\TextInput::make('slug')
+                            ->label('Slug URL')
+                            ->required()
+                            ->readOnly()
+                            ->unique(
+                                Pengumuman::class,
+                                'slug',
+                                ignoreRecord: true
+                            )
+                            ->prefixIcon('heroicon-m-link')
+                            ->helperText('Slug dibuat otomatis dari judul')
+                            ->columnSpanFull(),
+                    ]),
+
+                Forms\Components\Section::make('Isi & Berkas Pengumuman')
+                    ->description('Tuliskan isi pengumuman dan lampirkan berkas jika diperlukan')
+                    ->icon('heroicon-o-document-text')
+                    ->schema([
+                        Forms\Components\RichEditor::make('deskripsi')
+                            ->label('Isi Pengumuman')
+                            ->placeholder('Tuliskan rincian pemberitahuan pengumuman di sini...')
+                            ->toolbarButtons([
+                                'bold',
+                                'italic',
+                                'underline',
+                                'strike',
+                                'bulletList',
+                                'orderedList',
+                                'h2',
+                                'h3',
+                                'link',
+                                'undo',
+                                'redo',
+                            ])
+                            ->columnSpanFull(),
+
                         Forms\Components\FileUpload::make('file_pdf')
-                            ->label('File PDF')
+                            ->label('Berkas Lampiran PDF (Opsional)')
                             ->acceptedFileTypes([
                                 'application/pdf',
                             ])
                             ->disk('public')
                             ->directory('pengumuman/pdf')
-                            ->panelLayout('compact')
-                            ->helperText('Upload file PDF pengumuman')
+                            ->helperText('Unggah berkas PDF surat edaran / lampiran resmi')
                             ->downloadable()
                             ->openable()
                             ->previewable(false)
-                            ->maxSize(1024 * 5)
-                            ->columnSpanFull(),
+                            ->maxSize(1024 * 10),
 
                         Forms\Components\Hidden::make('user_id')
-                            ->default(auth()->id()),
+                            ->default(fn () => auth()->id()),
                     ]),
             ]);
     }
@@ -97,27 +107,25 @@ class PengumumanResource extends Resource
                     ->label('Pengumuman')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold')
-                    ->lineClamp(2)
+                    ->weight('semibold')
+                    ->wrap()
                     ->description(fn ($record) =>
-                        \Illuminate\Support\Str::limit(
-                            $record->deskripsi,
-                            70
-                        )
+                        Str::limit(strip_tags($record->deskripsi), 80)
                     ),
 
                 Tables\Columns\IconColumn::make('file_pdf')
-                    ->label('PDF')
+                    ->label('Lampiran PDF')
                     ->boolean()
-                    ->trueIcon('heroicon-o-document')
-                    ->falseIcon('heroicon-o-x-circle')
+                    ->trueIcon('heroicon-o-document-arrow-down')
+                    ->falseIcon('heroicon-o-minus')
                     ->trueColor('success')
                     ->falseColor('gray'),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Dipublish')
-                    ->since()
-                    ->color('success'),
+                    ->label('Dipublikasi')
+                    ->dateTime('d M Y, H:i')
+                    ->sortable()
+                    ->color('gray'),
             ])
             ->defaultSort('created_at', 'desc')
             ->actions([
@@ -128,15 +136,13 @@ class PengumumanResource extends Resource
                 Tables\Actions\DeleteAction::make()
                     ->iconButton(),
             ])
-
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
-
             ->emptyStateHeading('Belum ada pengumuman')
-            ->emptyStateDescription('Tambahkan pengumuman sekolah.')
+            ->emptyStateDescription('Tambahkan pengumuman sekolah baru melalui tombol di atas.')
             ->emptyStateIcon('heroicon-o-megaphone');
     }
 

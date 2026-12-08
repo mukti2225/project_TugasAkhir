@@ -13,6 +13,7 @@ class Ekstrakulikuler extends Model
         'foto',
         'kategori',
         'deskripsi',
-        'jadwal'
+        'jadwal',
+        'whatsapp_number',
     ];
 }

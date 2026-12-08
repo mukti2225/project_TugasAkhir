@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class AlumniResource extends Resource
 {
     protected static ?string $model = Alumni::class;
+
+    protected static ?int $navigationSort = 2;
     protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
     protected static ?string $navigationGroup = 'Kesiswaan';
     protected static ?string $navigationLabel = 'Alumni';
@@ -68,16 +70,17 @@ class AlumniResource extends Resource
 
             ->columns([
                 Tables\Columns\ImageColumn::make('logo')
+                    ->disk('public')
                     ->label('Logo')
                     ->square()
                     ->size(80)
-                    ->defaultImageUrl(url('/images/no-image.png')),
+                    ->defaultImageUrl(asset('img/logo/ARH.png')),
 
                 Tables\Columns\TextColumn::make('caption')
                     ->label('Perguruan Tinggi')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->lineClamp(2)
                     ->description(fn ($record) =>
                         'Ditambahkan ' .

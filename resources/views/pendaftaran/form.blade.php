@@ -18,8 +18,8 @@
                         <!-- Header Gradient -->
                         <div class="bg-gradient-primary px-4 py-4">
                             <div class="text-center text-white">
-                                <h3 class="fw-bold mb-2">FORMULIR PENDAFTARAN</h3>
-                                <p class="mb-0 opacity-80">Peserta Didik Baru SMA ARH Tahun Ajaran 2026/2027</p>
+                                <h3 class="fw-semibold mb-2">FORMULIR PENDAFTARAN</h3>
+                                <p class="mb-0 opacity-80">Peserta Didik Baru SMA ARH Tahun Ajaran {{ \App\Support\SchoolCalendar::academicYear() }}</p>
                             </div>
                         </div>
 
@@ -233,36 +233,47 @@
                 });
             });
 
-            // File Upload Handling
+            const uploadTypes = ["ijazah", "kk", "akta"];
+            const maxFileSize = 2 * 1024 * 1024;
+            const postLimit = @json(ini_parse_quantity((string) ini_get('post_max_size')));
+            const multipartReserve = 64 * 1024;
+
+            function fileError(fileType, message) {
+                document.getElementById(`${fileType}_file_error`).textContent = message;
+                const input = document.getElementById(`${fileType}_file`);
+                input.classList.toggle("is-invalid", Boolean(message));
+                input.setAttribute("aria-invalid", String(Boolean(message)));
+            }
+
+            function validateUploadTotal() {
+                const bytes = uploadTypes.reduce((total, type) =>
+                    total + (document.getElementById(`${type}_file`).files[0]?.size ?? 0), 0);
+                const allowedBytes = Math.min(3 * maxFileSize,
+                    postLimit > 0 ? Math.max(0, postLimit - multipartReserve) : Infinity);
+                const error = document.getElementById("spmbUploadError");
+                const tooLarge = bytes > allowedBytes;
+                error.textContent = tooLarge
+                    ? `Total dokumen ${formatFileSize(bytes)} melebihi kapasitas. Perkecil setidaknya satu file sebelum mengirim.`
+                    : "";
+                return !tooLarge;
+            }
+
             function handleFileUpload(inputId, fileType) {
                 const input = document.getElementById(inputId);
                 const file = input.files[0];
+                fileError(fileType, "");
 
                 if (file) {
-                    // Validasi ukuran file (2MB)
-                    const maxSize = 2 * 1024 * 1024;
-                    if (file.size > maxSize) {
-                        showToast(
-                            `File ${fileType.toUpperCase()} terlalu besar. Maksimal 2MB!`,
-                            "error",
-                        );
-                        input.value = "";
-                        return false;
+                    const allowedTypes = ["application/pdf", "image/jpeg", "image/jpg", "image/png"];
+                    let error = "";
+                    if (file.size > maxFileSize) {
+                        error = `Ukuran file ${formatFileSize(file.size)}. Maksimal 2 MB per dokumen. Pilih file yang lebih kecil.`;
+                    } else if (file.type ? !allowedTypes.includes(file.type) : !/\.(pdf|jpe?g|png)$/i.test(file.name)) {
+                        error = "Format tidak didukung. Pilih file PDF, JPG, JPEG, atau PNG.";
                     }
-
-                    // Validasi tipe file
-                    const allowedTypes = [
-                        "application/pdf",
-                        "image/jpeg",
-                        "image/jpg",
-                        "image/png",
-                    ];
-                    if (!allowedTypes.includes(file.type)) {
-                        showToast(
-                            `Format file ${fileType.toUpperCase()} tidak didukung. Gunakan PDF, JPG, JPEG, atau PNG!`,
-                            "error",
-                        );
-                        input.value = "";
+                    if (error) {
+                        removeFile(fileType);
+                        fileError(fileType, error);
                         return false;
                     }
 
@@ -277,12 +288,14 @@
                     }
 
                     if (previewDiv && previewText) {
-                        previewText.textContent = `File ${file.name} (${formatFileSize(file.size)}) berhasil diupload`;
+                        previewText.textContent = `File ${file.name} (${formatFileSize(file.size)}) siap dikirim`;
                         previewDiv.style.display = "block";
                     }
 
+                    validateUploadTotal();
                     return true;
                 }
+                removeFile(fileType);
                 return false;
             }
 
@@ -297,6 +310,8 @@
                     fileNameSpan.classList.remove("text-success");
                 }
                 if (previewDiv) previewDiv.style.display = "none";
+                fileError(fileType, "");
+                validateUploadTotal();
             }
 
             function formatFileSize(bytes) {
@@ -309,29 +324,10 @@
 
             // Event listeners untuk upload file
             document.addEventListener("DOMContentLoaded", function() {
-                // Ijazah file
-                const ijazahInput = document.getElementById("ijazah_file");
-                if (ijazahInput) {
-                    ijazahInput.addEventListener("change", function() {
-                        handleFileUpload("ijazah_file", "ijazah");
-                    });
-                }
-
-                // KK file
-                const kkInput = document.getElementById("kk_file");
-                if (kkInput) {
-                    kkInput.addEventListener("change", function() {
-                        handleFileUpload("kk_file", "kk");
-                    });
-                }
-
-                // Akta file
-                const aktaInput = document.getElementById("akta_file");
-                if (aktaInput) {
-                    aktaInput.addEventListener("change", function() {
-                        handleFileUpload("akta_file", "akta");
-                    });
-                }
+                uploadTypes.forEach(type => {
+                    const id = `${type}_file`;
+                    document.getElementById(id).addEventListener("change", () => handleFileUpload(id, type));
+                });
             });
 
             // Update validateSection function untuk mengecek file upload
@@ -445,7 +441,17 @@
                 if (form) {
                     form.addEventListener("submit", function(e) {
                         e.preventDefault();
-                        if (!validateSection(currentStep)) {
+                        if (currentStep !== totalSteps || !validateSection(currentStep)) {
+                            return;
+                        }
+                        const validFiles = uploadTypes.map(type => handleFileUpload(`${type}_file`, type)).every(Boolean);
+                        if (!validFiles || !validateUploadTotal()) {
+                            const invalid = form.querySelector(".upload-input.is-invalid");
+                            if (invalid) {
+                                invalid.closest(".upload-wrapper").querySelector(".upload-btn").focus();
+                            } else {
+                                document.getElementById("spmbUploadError").focus();
+                            }
                             return;
                         }
                         form.submit();

@@ -1,3 +1,8 @@
 @import "../../../../vendor/filament/filament/resources/css/theme.css";
 @source '../../../../vendor/diogogpinto/filament-auth-ui-enhancer/resources/**/*.blade.php';
 @config 'tailwind.config.js';
+
+/* Keep the page title prominent without extra weight. */
+.fi-header .fi-header-heading {
+    font-weight: 600;
+}

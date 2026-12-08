@@ -2,10 +2,14 @@
     <div class="container">
 
         {{-- Header --}}
-        <div class="agenda-header">
-            <div>
-                <p class="agenda-eyebrow">Kalender Kegiatan</p>
-                <h2 class="agenda-title">Agenda Sekolah</h2>
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <span class="section-label">Kalender Kegiatan</span>
+                <div class="section-divider mx-auto mt-2 mb-3"></div>
+                <h2 class="section-title">Agenda Sekolah</h2>
+                <p class="section-desc mx-auto">
+                    Cek jadwal upacara, ujian, hari libur, dan kegiatan siswa.
+                </p>
             </div>
         </div>
 

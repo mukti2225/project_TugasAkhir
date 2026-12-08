@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg sticky-top">
+<nav id="siteNavbar" class="navbar navbar-expand-lg sticky-top">
     <div class="container">
 
         <a class="navbar-brand" href="{{ route('home') }}">
@@ -138,38 +138,3 @@
         </div>
     </div>
 </nav>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-
-        const navbar = document.querySelector(".navbar");
-        const hero = document.getElementById("hero");
-        let lastScroll = 0;
-
-        window.addEventListener("scroll", function() {
-            let currentScroll = window.scrollY;
-            let heroHeight = hero ? hero.offsetHeight : 0;
-
-            if (currentScroll < heroHeight) {
-                if (currentScroll > lastScroll && currentScroll > 60) {
-                    navbar.classList.add("hide-navbar");
-                } else {
-                    navbar.classList.remove("hide-navbar");
-                }
-            } else {
-                navbar.classList.remove("hide-navbar");
-            }
-            lastScroll = currentScroll;
-        });
-
-        document.querySelectorAll('#navbarMain .nav-link:not(.dropdown-toggle)').forEach(function(link) {
-            link.addEventListener('click', function() {
-                const navCollapse = document.getElementById('navbarMain');
-                if (navCollapse && navCollapse.classList.contains('show')) {
-                    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
-                    if (bsCollapse) bsCollapse.hide();
-                }
-            });
-        });
-    });
-</script>

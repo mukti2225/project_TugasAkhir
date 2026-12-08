@@ -20,9 +20,9 @@ class AgendaResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
 
-    protected static ?string $navigationGroup = 'Home';
+    protected static ?string $navigationGroup = 'Beranda';
     protected static ?string $navigationLabel = 'Agenda Sekolah';
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $pluralModelLabel = 'Agenda Kegiatan';
 

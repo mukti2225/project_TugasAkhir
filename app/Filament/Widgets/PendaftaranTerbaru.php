@@ -25,7 +25,7 @@ class PendaftaranTerbaru extends BaseWidget
                 TextColumn::make('nomor_pendaftaran')
                     ->label('No. Pendaftaran')
                     ->copyable()
-                    ->weight('bold'),
+                    ->weight('semibold'),
 
                 TextColumn::make('nama')
                     ->searchable(),

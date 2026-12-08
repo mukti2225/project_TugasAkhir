@@ -14,7 +14,7 @@
                                         <i class="bi bi-check-lg text-white" style="font-size: 3rem;"></i>
                                     </div>
                                 </div>
-                                <h4 class="fw-bold text-success mb-2">
+                                <h4 class="fw-semibold text-success mb-2">
                                     Pendaftaran Berhasil!
                                 </h4>
                                 <div class="alert alert-success d-inline-block px-4 py-2 mb-0 rounded-pill">
@@ -29,7 +29,7 @@
                             <p class="text-muted mb-4">
                                 Halo <strong>{{ $pendaftaran->nama }}</strong>, data pendaftaran Anda telah berhasil
                                 disimpan. Terima kasih telah mendaftar sebagai Peserta Didik Baru Tahun Ajaran
-                                <strong>2026/2027</strong>.
+                                <strong>{{ \App\Support\SchoolCalendar::academicYear($pendaftaran->created_at) }}</strong>.
                             </p>
 
                             <div class="alert alert-info border-0 rounded-3 d-flex align-items-start gap-2 text-start mb-4"

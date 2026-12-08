@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->emailVerification()
             ->profile(\App\Filament\Pages\Auth\EditProfile::class)
-            ->favicon(asset('img/logo/ARH.png'))
+            ->favicon(asset('favicon.ico'))
             ->brandLogo(asset('img/logo/ARH.png'))
             ->brandLogoHeight('50px')
             ->viteTheme('resources/css/filament/admin/theme.css')
@@ -71,10 +71,13 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->navigationGroups([
-                'Home',
-                'Profile',
+                'SPMB',
+                'Beranda',
+                'Profil Sekolah',
                 'Berita',
                 'Kesiswaan',
+                'Layanan',
+                'Akses Admin',
             ])
             ->plugins([
                 AuthUIEnhancerPlugin::make()

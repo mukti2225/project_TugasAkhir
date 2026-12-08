@@ -20,7 +20,7 @@
                         <!-- Header Gradient — sama dengan form pendaftaran -->
                         <div class="px-4 py-4 text-center text-white"
                             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                            <h3 class="fw-bold mb-2">UPLOAD ULANG BERKAS</h3>
+                            <h3 class="fw-semibold mb-2">UPLOAD ULANG BERKAS</h3>
                             <p class="mb-0 opacity-75">
                                 {{ $pendaftaran->nama }} &mdash; {{ $pendaftaran->nomor_pendaftaran }}
                             </p>
@@ -72,7 +72,7 @@
                                             <i class="bi bi-cloud-upload fs-3 text-primary"></i>
                                         </div>
                                         <div>
-                                            <h5 class="fw-bold text-primary mb-0">BERKAS PERSYARATAN</h5>
+                                            <h5 class="fw-semibold text-primary mb-0">BERKAS PERSYARATAN</h5>
                                             <p class="text-muted small mb-0">
                                                 Upload ulang dokumen yang diperlukan (maks. 2MB, format: PDF/JPG/PNG)
                                             </p>
@@ -90,7 +90,7 @@
                                                     <i class="bi bi-file-text fs-3 text-primary"></i>
                                                 </div>
                                                 <div>
-                                                    <label class="form-label fw-bold mb-1">
+                                                    <label class="form-label fw-semibold mb-1">
                                                         Ijazah / SKL <span class="text-danger">*</span>
                                                     </label>
                                                     <p class="text-muted small mb-0">Ijazah SMP/MTs atau SKL</p>
@@ -144,7 +144,7 @@
                                                     <i class="bi bi-files fs-3 text-primary"></i>
                                                 </div>
                                                 <div>
-                                                    <label class="form-label fw-bold mb-1">
+                                                    <label class="form-label fw-semibold mb-1">
                                                         Kartu Keluarga (KK) <span class="text-danger">*</span>
                                                     </label>
                                                     <p class="text-muted small mb-0">Kartu Keluarga yang masih berlaku</p>
@@ -197,7 +197,7 @@
                                                     <i class="bi bi-file-earmark-text fs-3 text-primary"></i>
                                                 </div>
                                                 <div>
-                                                    <label class="form-label fw-bold mb-1">
+                                                    <label class="form-label fw-semibold mb-1">
                                                         Akta Kelahiran <span class="text-danger">*</span>
                                                     </label>
                                                     <p class="text-muted small mb-0">Dari Dinas Kependudukan dan Catatan

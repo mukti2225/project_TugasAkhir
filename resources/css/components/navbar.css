@@ -5,15 +5,58 @@
     background: rgba(255, 255, 255, 0.98);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
     padding: 12px 0;
+    width: 100%;
+    margin-inline: auto;
     transition:
-        transform 0.3s ease,
-        opacity 0.3s ease;
+        top 0.24s ease,
+        width 0.24s ease,
+        border-radius 0.24s ease,
+        background-color 0.24s ease,
+        box-shadow 0.24s ease;
     z-index: 999;
 }
 
-.navbar.hide-navbar {
-    transform: translateY(-50%);
-    opacity: 0;
+.navbar.is-floating {
+    top: 12px;
+    width: min(calc(100% - 24px), 1360px);
+    border-radius: 22px;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(15, 46, 48, 0.14), inset 0 0 0 1px rgba(3, 129, 128, 0.16);
+}
+
+.navbar.is-floating .dropdown-menu {
+    border-radius: 12px;
+}
+
+@media (min-width: 992px) {
+    .navbar.is-floating .navbar-nav {
+        gap: clamp(0.4rem, 1.4vw, 1.4rem);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .navbar.is-floating .navbar-collapse.show {
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+    }
+
+    .navbar.is-floating .navbar-brand {
+        min-width: 0;
+        white-space: normal;
+        flex: 1;
+        margin-right: 0;
+    }
+
+    .navbar.is-floating .logo-img {
+        flex-shrink: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar {
+        transition: none;
+    }
 }
 
 /* Brand */
@@ -38,7 +81,7 @@
 }
 
 .navbar .title {
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--fs-base);
 }
 

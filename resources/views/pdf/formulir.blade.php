@@ -451,7 +451,7 @@
         </tr>
     </table>
 
-    <div class="footer-meta">Dicetak pada: {{ date('d F Y, H:i') }} WIB</div>
+    <div class="footer-meta">Dicetak pada: {{ now(\App\Support\SchoolCalendar::TIMEZONE)->locale('id')->translatedFormat('d F Y, H:i') }} WIB</div>
 
     </div>
 

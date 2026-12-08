@@ -19,10 +19,10 @@ class GuruResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = 'Profile';
+    protected static ?string $navigationGroup = 'Profil Sekolah';
 
-    protected static ?string $navigationLabel = 'Guru & Tenaga Pendidik';
-    protected static ?int $navigationSort = 4;
+    protected static ?string $navigationLabel = 'Guru dan Tenaga Pendidik';
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $pluralModelLabel = 'Daftar Guru';
 
@@ -57,14 +57,6 @@ class GuruResource extends Resource
                                     ->placeholder('Guru Matematika')
                                     ->prefixIcon('heroicon-m-briefcase')
                                     ->maxLength(255),
-
-                                Forms\Components\Select::make('status')
-                                    ->label('Status')
-                                    ->prefixIcon('heroicon-m-check-badge')
-                                    ->options([
-                                        'PNS' => 'PNS',
-                                        'Honorer' => 'Honorer',
-                                    ]),
 
                                 Forms\Components\TextInput::make('mata_pelajaran')
                                     ->label('Mata Pelajaran')
@@ -108,6 +100,7 @@ class GuruResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
+                    ->disk('public')
                     ->label('Foto')
                     ->circular()
                     ->size(60),
@@ -116,7 +109,7 @@ class GuruResource extends Resource
                     ->label('Guru')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->lineClamp(1)
                     ->description(fn ($record) =>
                         $record->jabatan ?: 'Tenaga Pendidik'
@@ -128,16 +121,6 @@ class GuruResource extends Resource
                     ->color('info')
                     ->placeholder('-'),
 
-                Tables\Columns\TextColumn::make('status')
-                    ->label('Status')
-                    ->badge()
-                    ->color(fn ($state) =>
-                        str($state)->lower()->contains('pns')
-                            ? 'success'
-                            : 'warning'
-                    )
-                    ->placeholder('-'),
-
                 Tables\Columns\TextColumn::make('pendidikan')
                     ->label('Pendidikan')
                     ->lineClamp(1)
@@ -146,13 +129,6 @@ class GuruResource extends Resource
 
             ])
             ->defaultSort('nama')
-            ->filters([
-                Tables\Filters\SelectFilter::make('status')
-                    ->options([
-                        'PNS' => 'PNS',
-                        'Honorer' => 'Honorer',
-                    ]),
-            ])
             ->actions([
                 Tables\Actions\ViewAction::make()
                     ->iconButton(),

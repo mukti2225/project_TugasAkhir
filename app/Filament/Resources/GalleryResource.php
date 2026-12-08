@@ -18,11 +18,11 @@ class GalleryResource extends Resource
     protected static ?string $model = Gallery::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-photo';
-    protected static ?int $navigationSort = 2;
-    protected static ?string $navigationLabel = 'Galeri Kegiatan';
+    protected static ?int $navigationSort = 5;
+    protected static ?string $navigationLabel = 'Galeri Sekolah';
     protected static ?string $pluralModelLabel = 'Daftar Galeri Sekolah';
 
-    protected static ?string $navigationGroup = 'Profile';
+    protected static ?string $navigationGroup = 'Profil Sekolah';
     
 
     public static function form(Form $form): Form
@@ -70,15 +70,16 @@ class GalleryResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
+                    ->disk('public')
                     ->label('Foto')
                     ->square()
                     ->size(90)
-                    ->defaultImageUrl(url('/images/no-image.png')),
+                    ->defaultImageUrl(asset('img/logo/ARH.png')),
 
                 Tables\Columns\TextColumn::make('title')
                     ->label('Judul')
                     ->searchable()
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->lineClamp(2)
                     ->placeholder('Tanpa Judul')
                     ->description(fn ($record) =>

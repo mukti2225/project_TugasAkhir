@@ -29,9 +29,11 @@ class FormulirResource extends Resource
 
     protected static ?string $model = Pendaftaran::class;
 
+    protected static ?string $navigationGroup = 'SPMB';
+
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $navigationLabel = 'SPMB Online';
+    protected static ?string $navigationLabel = 'Pendaftaran Siswa Baru';
 
     protected static ?string $pluralModelLabel = 'Pendaftaran SPMB Online';
 
@@ -506,7 +508,7 @@ class FormulirResource extends Resource
                 TextColumn::make('nama')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold'),
+                    ->weight('semibold'),
 
                 TextColumn::make('asal_sekolah')
                     ->searchable()

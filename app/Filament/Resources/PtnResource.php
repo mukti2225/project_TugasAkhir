@@ -21,13 +21,13 @@ class PtnResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Kelulusan Siswa';
+    protected static ?string $navigationLabel = 'Penerimaan PTN';
 
     protected static ?string $pluralModelLabel = 'Daftar Kelulusan Siswa';
 
-    protected static ?string $navigationGroup = 'Home';
+    protected static ?string $navigationGroup = 'Kesiswaan';
     
 
     public static function form(Form $form): Form
@@ -40,7 +40,7 @@ class PtnResource extends Resource
                     ->schema([
                         Forms\Components\Grid::make([
                             'default' => 1,
-                            'md' => 2,
+                            'md' => 3,
                         ])
                             ->schema([
                                 Forms\Components\TextInput::make('nama')
@@ -56,6 +56,15 @@ class PtnResource extends Resource
                                     ->placeholder('Universitas Indonesia')
                                     ->prefixIcon('heroicon-m-building-library')
                                     ->maxLength(255),
+
+                                Forms\Components\TextInput::make('tahun_lulus')
+                                    ->label('Tahun Seleksi / Kelulusan')
+                                    ->numeric()
+                                    ->default(date('Y'))
+                                    ->required()
+                                    ->placeholder(date('Y'))
+                                    ->prefixIcon('heroicon-m-calendar')
+                                    ->helperText('Tahun seleksi masuk PTN (default: ' . date('Y') . ')'),
                             ]),
 
                         Forms\Components\Grid::make([
@@ -102,6 +111,7 @@ class PtnResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('foto')
+                    ->disk('public')
                     ->label('Foto')
                     ->circular()
                     ->size(50),
@@ -109,10 +119,18 @@ class PtnResource extends Resource
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Nama')
                     ->searchable()
-                    ->weight('bold')
+                    ->weight('semibold')
                     ->description(fn ($record) => $record->universitas),
 
+                Tables\Columns\TextColumn::make('tahun_lulus')
+                    ->label('Tahun')
+                    ->badge()
+                    ->color('success')
+                    ->sortable()
+                    ->searchable(),
+
                 Tables\Columns\ImageColumn::make('logo')
+                    ->disk('public')
                     ->label('Logo')
                     ->square()
                     ->size(45),
@@ -125,7 +143,15 @@ class PtnResource extends Resource
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('tahun_lulus')
+                    ->label('Filter Tahun')
+                    ->options(fn () => Ptn::query()
+                        ->whereNotNull('tahun_lulus')
+                        ->distinct()
+                        ->pluck('tahun_lulus', 'tahun_lulus')
+                        ->sortDesc()
+                        ->toArray()
+                    ),
             ])
 
             ->actions([

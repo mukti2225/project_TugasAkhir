@@ -20,7 +20,7 @@
                     <div class="card search-card spmb-hover border-0 shadow-sm mb-4">
                         <div class="card-body p-4">
 
-                            <h5 class="fw-bold mb-3"> Cek Status Pendaftaran </h5>
+                            <h5 class="fw-semibold mb-3"> Cek Status Pendaftaran </h5>
                             <p class="text-muted small mb-4"> Gunakan nomor pendaftaran yang Anda terima setelah melakukan
                                 pendaftaran. </p>
 
@@ -58,7 +58,7 @@
                                 <!-- HEADER -->
                                 <div class="d-flex justify-content-between align-items-center mb-4">
                                     <div>
-                                        <h5 class="fw-bold mb-0">{{ $pendaftaran->nama }}</h5>
+                                        <h5 class="fw-semibold mb-0">{{ $pendaftaran->nama }}</h5>
                                         <small class="text-muted">{{ $pendaftaran->nomor_pendaftaran }}</small>
                                     </div>
 
@@ -99,7 +99,7 @@
                                 <!-- VERIFIKASI -->
                                 <div class="border-top pt-4 verif-section">
 
-                                    <h6 class="fw-bold mb-3">Verifikasi Berkas</h6>
+                                    <h6 class="fw-semibold mb-3">Verifikasi Berkas</h6>
 
                                     @php
                                         $verif = $pendaftaran->status_verifikasi;

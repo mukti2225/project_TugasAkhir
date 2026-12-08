@@ -6,7 +6,7 @@
                     <i class="bi bi-house-door fs-3 text-primary"></i>
                   </div>
                   <div>
-                    <h5 class="fw-bold text-primary mb-0">KETERANGAN TEMPAT TINGGAL SISWA</h5>
+                    <h5 class="fw-semibold text-primary mb-0">KETERANGAN TEMPAT TINGGAL SISWA</h5>
                     <p class="text-muted small mb-0">Informasi alamat dan kontak siswa</p>
                   </div>
                 </div>

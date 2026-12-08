@@ -102,9 +102,9 @@ class PendaftaranController extends Controller
             'nama_ayah' => 'required',
             'nama_ibu' => 'required',
 
-            'ijazah_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
-            'kk_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
-            'akta_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
+            'ijazah_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'kk_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'akta_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
         ], [
             'nik.unique' => 'Maaf, NIK ini sudah pernah didaftarkan.',
             'nik.digits' => 'Format NIK tidak valid. Harus berjumlah 16 digit angka.',
